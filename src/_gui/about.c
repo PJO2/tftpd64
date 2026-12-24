@@ -12,15 +12,15 @@
 #include "headers.h"
 
 #ifdef _M_X64
-#  define TFTPD_STRING   "TFTPD64 v4.74 Build " __DATE__ " " __TIME__
-#  define TFTPD_ABOUT_TITLE   "About TFTPD64"
+#  define TFTPD_STRING   "TFTPD64 v4.74 构建 " __DATE__ " " __TIME__
+#  define TFTPD_ABOUT_TITLE   "关于 TFTPD64"
 #else
 #ifndef TFTP_CLIENT_ONLY
-#     define TFTPD_STRING   "TFTPD32 v4.74 Build " __DATE__ " " __TIME__
+#     define TFTPD_STRING   "TFTPD32 v4.74 构建 " __DATE__ " " __TIME__
 #else
-#     define TFTPD_STRING   "TFTPD32 Client v4.70 Build " __DATE__ " " __TIME__
+#     define TFTPD_STRING   "TFTPD32 客户端 v4.70 构建 " __DATE__ " " __TIME__
 #endif
-#  define TFTPD_ABOUT_TITLE   "About TFTPD32"
+#  define TFTPD_ABOUT_TITLE   "关于 TFTPD32"
 #endif
 
 //#define INTERIM_VERSION

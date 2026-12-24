@@ -50,18 +50,18 @@ tMapping[] =
 // mapping between button ID and its text
 // Agin:  should match IDOK, IDCANCEL, ...  since we index directly szButtonText[buttonid] 
 static const char *szButtonText[] = { 
-								 "undefined", 
-								 "OK", 
-								 "Cancel", 
-								 "Abort", 
-								 "Retry", 
-								 "Ignore", 
-							     "Yes", 
-								 "No", 
-								 "Close", 
-								 "Help", 
-								 "Try Again", 
-								 "Continue", 
+								 "未定义", 
+								 "确定", 
+								 "取消", 
+								 "中止", 
+								 "重试", 
+								 "忽略", 
+							     "是", 
+								 "否", 
+								 "关闭", 
+								 "帮助", 
+								 "重试", 
+								 "继续", 
 							  };
 
 // mapping between style and icon
@@ -91,7 +91,7 @@ static const LPCTSTR tIcon[] =
 #define BUTTON_SPACE    10		// inter button space
 #define BUTTON_HEIGHT   25		// size of a button
 
-#define DLGTITLE  L"Debug"				// overwritten by INIT_DIALOG
+#define DLGTITLE  L"调试"				// overwritten by INIT_DIALOG
 #define DLGFONT   L"MS Sans Serif"
  
 

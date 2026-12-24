@@ -12,9 +12,9 @@
 
 
 #ifdef _M_X64
-#  define TFTPD_DIR_TITLE  "Tftpd64: directory"
+#  define TFTPD_DIR_TITLE  "Tftpd64：目录"
 #else
-#  define TFTPD_DIR_TITLE  "Tftpd32: directory"
+#  define TFTPD_DIR_TITLE  "Tftpd32：目录"
 #endif
 
 

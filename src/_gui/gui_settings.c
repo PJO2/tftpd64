@@ -27,13 +27,13 @@
 
 
 #ifdef _M_X64
-#  define TFTPD_SETTINGS_TITLE   "Tftpd64: Settings"
+#  define TFTPD_SETTINGS_TITLE   "Tftpd64：设置"
 #else
-#  define TFTPD_SETTINGS_TITLE   "Tftpd32: Settings"
+#  define TFTPD_SETTINGS_TITLE   "Tftpd32：设置"
 #endif
 
 
-#define  RESET_DEFAULT_TEXT  "Reset current configuration\nand destroy registry entries ?"
+#define  RESET_DEFAULT_TEXT  "重置当前配置\n并清除注册表项？"
 
 
 // The tabs are managed as in gui_move_win.c : The widgets are hidden or shown according to the active tab
@@ -210,10 +210,10 @@ static const struct S_TabSettingsCtrlData
 }
 tTabSettingsCtrlData [] =
 {
-	ONGLET_SETTINGS_GLOBAL,  "GLOBAL",   "default",
+	ONGLET_SETTINGS_GLOBAL,  "全局",   "default",
 	ONGLET_SETTINGS_TFTP,    "TFTP",     "tftp server",
 	ONGLET_SETTINGS_DHCP,    "DHCP",     "dhcp server",
-	ONGLET_SETTINGS_SYSLOG,  "SYSLOG",   "syslog server",
+	ONGLET_SETTINGS_SYSLOG,  "Syslog",   "syslog server",
 	ONGLET_SETTINGS_DNS,     "DNS",      "dns relay",
 };  // tTabCtrlData
 static int bInit=FALSE;
@@ -298,7 +298,7 @@ char        sz [32];
 	  sNewSettings.bIPv6 = ISDLG_CHECKED (hWnd, IDC_CHECK_IPv6);
 	  if (sNewSettings.bIPv6   &&  LOBYTE(LOWORD(GetVersion())) < 6)
 	  {
-            MY_WARNING ("IPv6 not correctly supported under\nWindows XP and Windows Server 2003");
+            MY_WARNING ("Windows XP 和 Windows Server 2003\n不完全支持 IPv6");
 			sNewSettings.bIPv6 = FALSE;
 	  }
 
@@ -351,7 +351,7 @@ char        sz [32];
 		sNewSettings.bVirtualRoot= ISDLG_CHECKED (hWnd, IDC_CHECK_VROOT);
         sNewSettings.bPXECompatibility = ISDLG_CHECKED (hWnd, IDC_CHECK_PXE);
 		
-        // S�curit� sur l'acc�s
+        // Sécurité sur l'accès
         if (ISDLG_CHECKED (hWnd, IDC_CHECK_TFTPLOCALIP))
              ComboBox_GetText (GetDlgItem(hWnd, IDC_CB_TFTPLOCALIP), sNewSettings.szTftpLocalIP, sizeof sNewSettings.szTftpLocalIP);
         else sNewSettings.szTftpLocalIP [0] = 0;
@@ -368,7 +368,7 @@ char        sz [32];
         // validate data
         if (sNewSettings.Timeout==0  ||  sNewSettings.Retransmit==0  || sNewSettings.Port==0)
         {
-            MY_WARNING ("TFTP: Timeouts and Ports should be numerical and can not be 0");
+            MY_WARNING ("TFTP：超时和端口必须为数字且不能为 0");
             return FALSE;
         }
 
@@ -388,7 +388,7 @@ char        sz [32];
                   // transfer to daemon
                   PostMessage (hWnd, WM_TFTP_CHG_WORKING_DIR, 0, 0);
             }
-            else   MY_WARNING ("TFTP: Can not change directory");
+            else   MY_WARNING ("TFTP：无法更改目录");
         }
 
      // some change need a restart
@@ -400,7 +400,7 @@ char        sz [32];
             || lstrcmp (sGuiSettings.szTftpLocalIP, sNewSettings.szTftpLocalIP) != 0
          )
 		{
-            MY_WARNING ("You have to restart Tftpd32\nin order to apply the new settings");
+            MY_WARNING ("必须重启 Tftpd64\n才能应用新设置");
 		}
 
         sGuiSettings = sNewSettings;
@@ -553,7 +553,7 @@ BOOL FormMain_OnInitDialog(HWND hWnd, HWND hwndFocus, LPARAM lParam)
      CHECK_DLG_IF (hWnd, IDC_CHECK_TFTPLOCALIP, sGuiSettings.szTftpLocalIP[0]!=0);
      ComboBox_Enable (GetDlgItem (hWnd, IDC_CB_TFTPLOCALIP), ISDLG_CHECKED (hWnd, IDC_CHECK_TFTPLOCALIP) );
 
-     // Fen�tre d'anticipation
+     // Fenêtre d'anticipation
      CHECK_DLG_IF (hWnd, IDC_CHECK_WINSIZE, sGuiSettings.WinSize>0);
      Edit_Enable (GetDlgItem (hWnd, IDC_WINSIZE), sGuiSettings.WinSize > 0);
      // local ports
@@ -609,7 +609,7 @@ char        szBrowsePath [MAX_PATH];
            {
              // re-check dlg item
                CHECK_DLG_IF (hWnd, wParam, TRUE);;
-            MY_WARNING ("At least one service have to be checked");
+            MY_WARNING ("至少需要勾选一项服务");
          }
           break;
         case IDC_CHECK_TFTPLOCALIP :
@@ -634,7 +634,7 @@ char        szBrowsePath [MAX_PATH];
         case IDC_CHECK_WINSIZE :
            if ( ISDLG_CHECKED (hWnd, wParam) )
             {
-               MY_WARNING ("Use an anticipation window accelerates transfers\nOn the other hand, it may not work with your TFTP client.");
+               MY_WARNING ("使用预读窗口可加快传输速度\n但可能与部分 TFTP 客户端不兼容。");
                Edit_Enable ( GetDlgItem (hWnd, IDC_WINSIZE), TRUE );
             }
           else
@@ -653,10 +653,10 @@ char        szBrowsePath [MAX_PATH];
              break;
 
         case IDC_BUTTON_DEFAULT :
-             if (CMsgBox (hWnd, RESET_DEFAULT_TEXT, "Tftpd32", MB_YESNOCANCEL | MB_ICONQUESTION) == IDYES)
+             if (CMsgBox (hWnd, RESET_DEFAULT_TEXT, "Tftpd64", MB_YESNOCANCEL | MB_ICONQUESTION) == IDYES)
              {
                  PostMessage (GetParent (hWnd), WM_DESTROY_SETTINGS, 0, 0);  // destroy all Keys
-                 MY_WARNING ("Settings entries have been deleted.\nYou have to restart Tftpd32 in order to use the new specifications");
+                 MY_WARNING ("设置项已删除。\n必须重启 Tftpd64 才能使用新配置");
                  EndDialog (hWnd, 0);         // and exit window -> do not save in reg
              }
              break;

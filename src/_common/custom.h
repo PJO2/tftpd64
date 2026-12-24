@@ -35,7 +35,7 @@ extern const int g_VERSION;
 
 
 //////////////////////////
-// Commandes G�n�rales
+// Commandes Générales
 //////////////////////////
 
 #define  MY_WARNING(a)  CMsgBox (hWnd, a, APPLICATION, MB_OK | MB_ICONEXCLAMATION)
@@ -55,7 +55,7 @@ extern const int g_VERSION;
 ( RegSetValueEx (hKey,x, 0, type, \
                 type==REG_SZ ?  (LPBYTE) buf : (LPBYTE) & buf,  \
                 type==REG_SZ ? 1+lstrlen ((LPSTR) buf) : sizeof buf) == ERROR_SUCCESS)
-#define REG_ERROR() MessageBox (NULL, "Error during registry access", "Tftpd32", MB_ICONEXCLAMATION | MB_OK)
+#define REG_ERROR() MessageBox (NULL, "访问注册表出错", "Tftpd64", MB_ICONEXCLAMATION | MB_OK)
 
 
 
@@ -69,14 +69,14 @@ extern const int g_VERSION;
 #endif
 
 #ifdef STANDALONE_EDITION
-#   define APP_TITLE        APPLICATION_NAME " by Ph. Jounin"
+#   define APP_TITLE        APPLICATION_NAME " 汉化版 by Ph. Jounin"
 #elif defined SERVICE_EDITION
-#   define APP_TITLE        APPLICATION_NAME " Service Edition by Ph. Jounin"
+#   define APP_TITLE        APPLICATION_NAME " 服务版 by Ph. Jounin"
 #endif
 
 
 //////////////////////////
-// Commandes et param�tres TFTP
+// Commandes et paramètres TFTP
 //////////////////////////
 
 #  define SYSLOG_PORT           514

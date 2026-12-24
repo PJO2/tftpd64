@@ -352,7 +352,7 @@ static int Gui_VerifyWorkingDirectory (HWND hWnd, const char *szDir)
 {
    TftpDir_AddEntry (GetDlgItem (hWnd, IDC_CB_DIR), szDir);
    if (lstrcmp (sGuiSettings.szWorkingDirectory, szDir)!=0)
-       CMsgBox (hWnd, "Directory has not been changed", APPLICATION, MB_OK | MB_ICONHAND);
+       CMsgBox (hWnd, "目录未更改", APPLICATION, MB_OK | MB_ICONHAND);
 return 0;
 }  //      Gui_VerifyWorkingDirectory
 
