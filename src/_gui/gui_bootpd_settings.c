@@ -27,7 +27,7 @@ struct in_addr   dwAddr;
    dwAddr.s_addr = inet_addr (szBuf);
    if (bStrict   &&  dwAddr.s_addr==INADDR_ANY)
    {
-    wsprintf (szBuf, "Bad format for field %s", szDescr);
+    wsprintf (szBuf, "字段 %s 格式错误", szDescr);
       MY_WARNING (szBuf);
    } // Erreur dans un champ
 return dwAddr;
@@ -67,7 +67,7 @@ struct in_addr   dwAddr;
 	   return(0);
    if (strlen(szAddr)==0 && bStrict==TRUE) 
    {
-      wsprintf (szBuf, "Field %s cannot be empty", szDescr);
+      wsprintf (szBuf, "字段 %s 不能为空", szDescr);
       MY_WARNING (szBuf);
 	  return(1);
    }
@@ -89,7 +89,7 @@ struct in_addr   dwAddr;
 
    if (iErr)
    {
-      wsprintf (szBuf, "Bad format for field %s", szDescr);
+      wsprintf (szBuf, "字段 %s 格式错误", szDescr);
       MY_WARNING (szBuf);
    } // Erreur dans un champ
 //      wsprintf (szBuf, "field %lu", dwAddr.s_addr);
@@ -142,22 +142,22 @@ char sz [256];	// DNS Server
 
 	 sNewParamDHCP.nLease =    GetDlgItemInt (hMainWnd, IDC_DHCP_LEASE, NULL, FALSE);
 	 sNewParamDHCP.nPoolSize = GetDlgItemInt (hMainWnd, IDC_DHCP_POOL_SIZE, NULL, FALSE);
-//     sNewParamDHCP.dwAddr =    DlgItem2Address (hMainWnd, IDC_DHCP_ADDRESS_POOL, "DHCP Address Pool", sNewParamDHCP.nPoolSize!=0);
+//     sNewParamDHCP.dwAddr =    DlgItem2Address (hMainWnd, IDC_DHCP_ADDRESS_POOL, "DHCP 地址池", sNewParamDHCP.nPoolSize!=0);
      GetDlgItemText (hMainWnd, IDC_DHCP_ADDRESS_POOL,  sNewParamDHCP.szAddr, sizeof sNewParamDHCP.szAddr - 1);
-		 if (CheckInetAddress (hMainWnd, sNewParamDHCP.szAddr, "DHCP Pool start address", sNewParamDHCP.nPoolSize!=0)) iErr=1;
+		 if (CheckInetAddress (hMainWnd, sNewParamDHCP.szAddr, "DHCP 地址池起始地址", sNewParamDHCP.nPoolSize!=0)) iErr=1;
      GetDlgItemText (hMainWnd, IDC_DHCP_DEFAULT_ROUTER,  sNewParamDHCP.szGateway, sizeof sNewParamDHCP.szGateway - 1);
-		 if (sNewParamDHCP.szGateway[0]!=0  &&  CheckInetAddress (hMainWnd, sNewParamDHCP.szGateway, "DHCP Default Router", TRUE)) iErr=1;
+		 if (sNewParamDHCP.szGateway[0]!=0  &&  CheckInetAddress (hMainWnd, sNewParamDHCP.szGateway, "DHCP 默认路由器", TRUE)) iErr=1;
      GetDlgItemText (hMainWnd, IDC_DHCP_MASK,  sNewParamDHCP.szMask, sizeof sNewParamDHCP.szMask - 1);
-		 if (CheckInetAddress (hMainWnd, sNewParamDHCP.szMask, "DHCP Mask", sNewParamDHCP.nPoolSize != 0)) iErr=1;
+		 if (CheckInetAddress (hMainWnd, sNewParamDHCP.szMask, "DHCP 子网掩码", sNewParamDHCP.nPoolSize != 0)) iErr=1;
 //   GetDlgItemText (hWnd, IDC_DHCP_MASK,  szBuf, sizeof szBuf - 1);
-//		 if (CheckInetAddress (hMainWnd, szBuf, "DHCP Mask", TRUE)) iErr=1;
+//		 if (CheckInetAddress (hMainWnd, szBuf, "DHCP 子网掩码", TRUE)) iErr=1;
 //		 sNewParamDHCP.dwMask.s_addr= inet_addr (szBuf);
      GetDlgItemText (hMainWnd, IDC_DHCP_WINS_SERVER,  sNewParamDHCP.szWins, sizeof sNewParamDHCP.szWins - 1);
-		 if (CheckInetAddress (hMainWnd, sNewParamDHCP.szWins, "DHCP WINS Server", FALSE)) iErr=1;
+		 if (CheckInetAddress (hMainWnd, sNewParamDHCP.szWins, "DHCP WINS 服务器", FALSE)) iErr=1;
      GetDlgItemText (hMainWnd, IDC_DHCP_OPTION42,  sNewParamDHCP.szOpt42, sizeof sNewParamDHCP.szOpt42 - 1);
-		 if (CheckInetAddress (hMainWnd, sNewParamDHCP.szOpt42, "DHCP NTP Server", FALSE)) iErr=1;
+		 if (CheckInetAddress (hMainWnd, sNewParamDHCP.szOpt42, "DHCP NTP 服务器", FALSE)) iErr=1;
      GetDlgItemText (hMainWnd, IDC_DHCP_OPTION120,  sNewParamDHCP.szOpt120, sizeof sNewParamDHCP.szOpt120 - 1);
-		 if (CheckInetAddress (hMainWnd, sNewParamDHCP.szOpt120, "DHCP SIP Server", FALSE)) iErr=1;
+		 if (CheckInetAddress (hMainWnd, sNewParamDHCP.szOpt120, "DHCP SIP 服务器", FALSE)) iErr=1;
      GetDlgItemText (hMainWnd, IDC_DHCP_BOOT_FILE,   sNewParamDHCP.szBootFile, sizeof sNewParamDHCP.szBootFile - 1);
      GetDlgItemText (hMainWnd, IDC_DHCP_DOMAINNAME,  sNewParamDHCP.szDomainName, sizeof sNewParamDHCP.szDomainName - 1);
 
@@ -167,13 +167,13 @@ char sz [256];	// DNS Server
 	 if (    sz[0]!=0  
 		 &&  sscanf (sz, "%31[0-9.]%*[,; -]%31[0-9.]", sNewParamDHCP.szDns1, sNewParamDHCP.szDns2) < 1 )
 	 { 
-        MY_WARNING ("Bad DNS format : use <1.2.3.4> or <1.2.3.4 - 4.5.6.7>");
+        MY_WARNING ("DNS 格式错误：请使用 <1.2.3.4> 或 <1.2.3.4 - 4.5.6.7>");
 		iErr=1;
 	 }
 
      if ( sNewParamDHCP.nLease < 3 )
 	 {
-        MY_WARNING ("Lease time must be at least 3 minutes");
+        MY_WARNING ("租期至少为 3 分钟");
 		iErr=1;
 	 }
 	 if (iErr==1) return FALSE;
@@ -194,10 +194,10 @@ char sz [256];	// DNS Server
 	 {
 		 // load again (warkaround for a LCC bug)
 		 sNewParamDHCP.nPoolSize = GetDlgItemInt(hMainWnd, IDC_DHCP_POOL_SIZE, NULL, FALSE);
-		 if (sNewParamDHCP.nPoolSize == 0)   MY_WARNING("DHCP Pool is empty.\nDHCP server will only assign\nstatic leases");
+		 if (sNewParamDHCP.nPoolSize == 0)   MY_WARNING("DHCP 地址池为空。\nDHCP 服务器将只分配\n静态租约");
 
 		 // PJO 30/04/2018 : warning if no gateway
-		 if (sNewParamDHCP.szGateway[0] == 0)  MY_WARNING("Gateway is empty.\nNo default route will be passed by DHCP server");
+		 if (sNewParamDHCP.szGateway[0] == 0)  MY_WARNING("网关为空。\nDHCP 服务器将不会下发默认路由");
 	 }
 
 //	 if (memcmp (& sGuiParamDHCP, & sNewParamDHCP, sizeof sNewParamDHCP) !=0)

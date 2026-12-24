@@ -60,7 +60,7 @@ char		cDel;
     LvItem.mask = LVIF_PARAM | LVIF_STATE;
     LvItem.state = 0;
     LvItem.stateMask = 0;
-    LvItem.iItem = Pos;      // num�ro de l'item
+    LvItem.iItem = Pos;      // numéro de l'item
     LvItem.lParam = (LPARAM) pTftpGui->dwTransferId;    // for Right-Click actions
     LvItem.iSubItem = 0;     // index dans la ligne
     // LvItem.pszText = "";
@@ -95,7 +95,7 @@ static int UpdateTftpItem (HWND hListV, const struct S_TftpGui *pTftpGui, int it
 {
 char szTxt [512];
 
-  lstrcpy (szTxt, "N/A");
+  lstrcpy (szTxt, "无");
   switch (pTftpGui->stat.ret_code) 
   {
 	case TFTP_TRF_RUNNING :
@@ -106,10 +106,10 @@ char szTxt [512];
 		lstrcpy (szTxt, "100%");
 		break;
 	case TFTP_TRF_STOPPED : 
-		lstrcpy (szTxt, "STPD");
+		lstrcpy (szTxt, "已停止");
 		break;
 	case TFTP_TRF_ERROR : 
-		lstrcpy (szTxt, "ERR");
+		lstrcpy (szTxt, "错误");
 		break;
   }
   ListView_SetItemText (hListV, itemPos, FD_PROGRESS, szTxt);
@@ -119,7 +119,7 @@ char szTxt [512];
 
   wsprintf (szTxt, "%I64d", pTftpGui->stat.qwTransferSize);
   ListView_SetItemText (hListV, itemPos, FD_TOTAL, 
-                         pTftpGui->stat.qwTransferSize==0 ? "unknown" : szTxt);
+                         pTftpGui->stat.qwTransferSize==0 ? "未知" : szTxt);
 
   wsprintf (szTxt, "%u", pTftpGui->stat.dwTotalTimeOut);
   ListView_SetItemText (hListV, itemPos, FD_TIMEOUT, szTxt);

@@ -98,7 +98,7 @@ RECT     sParentRect;
         Rc = RegisterClass (& WndClass);
        if (Rc==0)
        {
-            MessageBox (NULL, "Can not register class", szAppli, MB_OK | MB_ICONSTOP);
+            MessageBox (NULL, "无法注册窗口类", szAppli, MB_OK | MB_ICONSTOP);
             return NULL;
        }
     }
@@ -117,7 +117,7 @@ RECT     sParentRect;
                         NULL);            // creation param
     if (hNW == NULL)
     {
-            MessageBox (NULL, "Error : Can't create temporary window", szAppli, MB_OK | MB_ICONSTOP);
+            MessageBox (NULL, "错误：无法创建临时窗口", szAppli, MB_OK | MB_ICONSTOP);
             return NULL;
     }
     // start background task

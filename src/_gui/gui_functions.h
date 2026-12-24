@@ -11,7 +11,7 @@
 // Commandes Application
 //////////////////////////
 
-#define  APPLICATION            "Tftpd32"
+#define  APPLICATION            "Tftpd64"
 #define  VERSION                0x043F
 #define  TFTPD_BCKG_CLASS       "Ttftpd32BackGround"
 #define  TFTP_CLIENT_CLASS      "Ttftpd32ClientBackGround"
@@ -54,7 +54,7 @@ enum {
        WM_ANYBODY_HERE =(WM_APP + 591),
     };  // main window
 
-// messages reçus par la fenêtre Serveur TFTP
+// messages reÃ§us par la fenÃªtre Serveur TFTP
 enum {
         WM_TFTP_CREATE  = (WM_APP+200),
         WM_TFTPD_INIT,
@@ -68,21 +68,21 @@ enum {
 
     };  // TFTP hidden window
 
-// messages reçus par la fenêtre Serveur BOOTP
+// messages reÃ§us par la fenÃªtre Serveur BOOTP
 enum {
         WM_DHCP_INIT = (WM_APP+300),
         WM_DHCP_READCONFIG,
         WM_DHCP_MSG,
      }; // DHCP hidden window
 
-// messages reçus par la fenêtre Serveur SYSLOG
+// messages reÃ§us par la fenÃªtre Serveur SYSLOG
 enum {
         WM_SYSLOG_INIT = (WM_APP+400),
         WM_SYSLOG_MSG,
         WM_SYSLOG_INVALIDATE,
      }; // SYSLOG hidden window
 
-// messages reçus par la fenêtre Serveur SNTP
+// messages reÃ§us par la fenÃªtre Serveur SNTP
 enum {
         WM_SNTP_INIT = (WM_APP+500),
         WM_SNTP_MSG,
@@ -95,25 +95,25 @@ enum {
        WM_NEWCHOICE = (WM_USER+400),
 };
 
-// Message reçus par la fenêtre Gauge
+// Message reÃ§us par la fenÃªtre Gauge
 enum {
        WM_NEWPOS = (WM_USER+500),
        WM_FILLWND,
 };
-// Message reçus par la fenêtre du Client TFTP
+// Message reÃ§us par la fenÃªtre du Client TFTP
 enum {
        WM_INITCLIENT = (WM_USER+600),
        WM_CLIENT_DATA ,
        WM_CLIENT_ACK,
 };
 
-// messages reçus par la fenêtre adresse IP
+// messages reÃ§us par la fenÃªtre adresse IP
 enum {
         WM_TFTP_GETIP = (WM_USER+700),
         WM_IPADDRESS,
 };
 
-// messages reçus par la fenêtre adresse CMsgBox
+// messages reÃ§us par la fenÃªtre adresse CMsgBox
 enum {
         WM_INIT_MSGBOX = (WM_USER+800),
         NEW_MSGBOX,

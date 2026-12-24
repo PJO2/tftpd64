@@ -14,7 +14,7 @@
 
 
 ///////////////////////////////////////////////////////
-// Création de la socket SNTP
+// CrÃ©ation de la socket SNTP
 ///////////////////////////////////////////////////////
 SOCKET SntpBindSocket (HWND hWnd)
 {
@@ -86,7 +86,7 @@ HWND            hListBox = GetDlgItem (GetParent (hWnd), IDC_LB_SYSLOG);
            break;
 
     /////////////////////////
-    // Arrivée message
+    // ArrivÃ©e message
 
     case WM_SYSLOG_MSG :
         Rc = recv (sSntpListenSocket, szSyslogBuf, sizeof szSyslogBuf, 0);

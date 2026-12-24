@@ -145,7 +145,7 @@ char *szFind;	// string to be put on top
 		   ComboBox_AddItemData (hCBWnd, & sif[Ark]);
 
 	   }
-	   SetDlgItemText (hWnd, IDC_TXT_ADDRESS, pIf->nb_addr>=2 ? "Server interfaces" : "Server interface" );
+	   SetDlgItemText (hWnd, IDC_TXT_ADDRESS, pIf->nb_addr>=2 ? "服务器接口" : "服务器接口" );
 	   // Settings button can be safely allowed
 	   Button_Enable (GetDlgItem (hWnd, IDC_SETTINGS_BUTTON), TRUE);
    } // pIf not NULL
@@ -159,7 +159,7 @@ char *szFind;	// string to be put on top
 		 if (Ark>=maxitems  &&  Ark<SizeOfTab (sif)) 
 		 {
 			 sif[Ark].addr = _strdup (szFind);
-			 sif[Ark].descr = _strdup ("Bad Interface");
+			 sif[Ark].descr = _strdup ("接口无效");
 			 ComboBox_AddItemData (hCBWnd, & sif[Ark]);
 		 }
    }
@@ -279,7 +279,7 @@ int         Rc;
 	  // DHCP controls
       case IDC_DHCP_OK :
                if (Gui_DHCPSaveConfig (hWnd))
-                  CMsgBox (hWnd, "DHCP Configuration has been saved", APPLICATION, MB_OK);
+                  CMsgBox (hWnd, "DHCP 配置已保存", APPLICATION, MB_OK);
                PostMessage (hWnd, WM_SAVE_DHCP_SETTINGS, 0, 0);
                break;
 #endif
@@ -454,30 +454,30 @@ return 0;
 
 static const struct S_LVHeader tColDhcp [] =
 {
-	{ LVCFMT_LEFT,     90, "allocated at" },
-	{ LVCFMT_LEFT,	  100, "IP" },
-	{ LVCFMT_LEFT,    100, "MAC" },
-	{ LVCFMT_LEFT,     90, "renew at" },
+	{ LVCFMT_LEFT,     90, "分配时间" },
+	{ LVCFMT_LEFT,	  100, "IP 地址" },
+	{ LVCFMT_LEFT,    100, "MAC 地址" },
+	{ LVCFMT_LEFT,     90, "续租时间" },
 };
 static const struct S_LVHeader tColTftp[] =
 {
-    { LVCFMT_LEFT,    120, "peer" },
-    { LVCFMT_LEFT,	  100, "file" },
-    { LVCFMT_LEFT,     60, "start time" },
-    { LVCFMT_CENTER,   55, "progress" },
-    { LVCFMT_RIGHT,    80, "bytes" },
-    { LVCFMT_RIGHT,    80, "total" },
-    { LVCFMT_RIGHT,    50, "timeouts" },
+    { LVCFMT_LEFT,    120, "对端" },
+    { LVCFMT_LEFT,	  100, "文件" },
+    { LVCFMT_LEFT,     60, "开始时间" },
+    { LVCFMT_CENTER,   55, "进度" },
+    { LVCFMT_RIGHT,    80, "字节数" },
+    { LVCFMT_RIGHT,    80, "总大小" },
+    { LVCFMT_RIGHT,    50, "超时" },
 };
 static const struct S_LVHeader tColsysLog [] =
 {
-	{ LVCFMT_LEFT,    250, "text" },
-	{ LVCFMT_LEFT,	  100, "from" },
-	{ LVCFMT_LEFT,    100, "date" },
+	{ LVCFMT_LEFT,    250, "内容" },
+	{ LVCFMT_LEFT,	  100, "来源" },
+	{ LVCFMT_LEFT,    100, "日期" },
 };
 static const struct S_LVHeader tColDNS [] =
 {
-	{ LVCFMT_LEFT,    150, "hostname" },
+	{ LVCFMT_LEFT,    150, "主机名" },
 	{ LVCFMT_LEFT,	  100, "ipv4" },
 	{ LVCFMT_LEFT,    100, "ipv6" },
 };
@@ -502,12 +502,12 @@ int Tftpd32InitGui (HWND hWnd, HICON *phIcon, HMENU *phMenu)
      {
         AppendMenu (*phMenu, MF_SEPARATOR, 0, NULL);
 #ifdef STANDALONE_EDITION
-        AppendMenu (*phMenu, MF_STRING, IDM_TFTP_HIDE, "Hide Window");
+        AppendMenu (*phMenu, MF_STRING, IDM_TFTP_HIDE, "隐藏窗口");
 #endif
-        AppendMenu (*phMenu, MF_STRING, IDM_TFTP_EXPLORER, "Open TFTP directory");
+        AppendMenu (*phMenu, MF_STRING, IDM_TFTP_EXPLORER, "打开 TFTP 目录");
 #ifdef SERVICE_EDITION
         AppendMenu (*phMenu, MF_SEPARATOR, 0, NULL);
-        AppendMenu (*phMenu, MF_STRING, IDM_RESTART_SERVICES, "Restart Tftpd32 services");
+        AppendMenu (*phMenu, MF_STRING, IDM_RESTART_SERVICES, "重启 Tftpd64 服务");
 #endif
      }
 
@@ -647,7 +647,7 @@ int       Rc;
 #endif
              if (sGuiSettings.WinSize>0)
                    SendDlgItemMessage (hWnd, IDC_LB_LOG, LB_ADDSTRING,
-                                           0, (LPARAM) "Warning: Anticipation window in use");
+                                           0, (LPARAM) "警告：正在使用预读窗口");
              PostMessage (hWnd, WM_DISPLAY_LISTEN, 0, 0);
 		   	// services should be started : ask settings and what is started
              break;
@@ -699,12 +699,12 @@ int       Rc;
             break;           
 
 	   case WM_SOCKET_CLOSED :
-		   CMsgBox (hWnd, "Tftpd32 service has ended\nThis session will terminate", "Tftpd32", MB_OK | MB_ICONEXCLAMATION);
+		   CMsgBox (hWnd, "Tftpd64 服务已结束\n本次会话将终止", "Tftpd64", MB_OK | MB_ICONEXCLAMATION);
 		   PostMessage (hWnd, WM_CLOSE, 0, 0);
 		   break;
 
 	   case WM_SOCKET_ERROR :
-		   CMsgBox (hWnd, "Tftpd32 has been disconnected from the service\nThis session will terminate", "Tftpd32", MB_OK | MB_ICONEXCLAMATION);
+		   CMsgBox (hWnd, "Tftpd64 已与服务断开连接\n本次会话将终止", "Tftpd64", MB_OK | MB_ICONEXCLAMATION);
 		   PostMessage (hWnd, WM_CLOSE, 0, 0);
 		   break;
 
@@ -775,12 +775,12 @@ int       Rc;
 				   {
 						strcpy (sGuiSettings.szWorkingDirectory, sz);
 						PostMessage (hWnd, WM_TFTP_CHG_WORKING_DIR, 0, 0);
-						CMsgBox (hWnd, "New base directory : %s", "Tftpd32", MB_OK, sz);
+						CMsgBox (hWnd, "新的根目录：%s", "Tftpd64", MB_OK, sz);
 		   		   }
 				   else 
 				   {
 					   PostMessage (hWnd, WM_ESC_EDITBOX, 0, lParam);
-					   CMsgBox (hWnd, "Invalid Directory : %s", "Tftpd32", MB_OK | MB_ICONEXCLAMATION, sz);
+					   CMsgBox (hWnd, "无效目录：%s", "Tftpd64", MB_OK | MB_ICONEXCLAMATION, sz);
 				   }
 			   } // text has been modified
 		  }
@@ -859,7 +859,7 @@ int       Rc;
          {HWND hChildWnd;
 #ifdef STANDALONE_EDITION
             if ( GuiIsActiveTFTPTransfer (hWnd) )
-                if (CMsgBox (hWnd, "Cancel current transfer ?", APPLICATION, MB_ICONQUESTION | MB_OKCANCEL) == IDCANCEL)
+                if (CMsgBox (hWnd, "取消当前传输？", APPLICATION, MB_ICONQUESTION | MB_OKCANCEL) == IDCANCEL)
                     return FALSE;
 #endif
             // send stop message to services
@@ -952,7 +952,7 @@ HWND hPrevWnd;
     else // Call previous session back
     {
        if (hPrevWnd == NULL)
-          MessageBox (NULL, "Tftpd32 is already running", APPLICATION, MB_OK | MB_ICONSTOP);
+          MessageBox (NULL, "Tftpd64 已经在运行", APPLICATION, MB_OK | MB_ICONSTOP);
        else
        {
           SetForegroundWindow (hPrevWnd);
@@ -982,7 +982,7 @@ int Ark=0, peerVer=0;
 	if (sService != INVALID_SOCKET) LogToMonitor ("connected to console\n");
 	else 
 	{  
-		CMsgBox (NULL, "Can't connect to the service\nError %d (%s)", 
+		CMsgBox (NULL, "无法连接到服务\n错误 %d (%s)", 
 				 APPLICATION, 
 				 MB_OK, 
 				 GetLastError (),
@@ -1013,26 +1013,26 @@ int Ark=0, peerVer=0;
 		switch (Rc) 
 		{
 			case TCP4U_TIMEOUT :
-				wsprintf (szErr, "Timeout waiting for service to answer");
+				wsprintf (szErr, "等待服务响应超时");
 				break;
 			case TCP4U_BAD_AUTHENT :
 				wsprintf (szErr, 
-					      "Bad Password : Port %d was not used\nby a valid Tftpd32 application or service",
+					      "密码错误：端口 %d 未被\n有效的 Tftpd64 程序或服务使用",
 						  szServ);
 				break;
 			case TCP4U_VERSION_ERROR :
 				// peer is service edition, but standard edition is started instead of gui
 				if (peerVer < CURRENT_PROTOCOL_VERSION_BASE)
 					wsprintf (  szErr, 
-					           "Tftpd32 is running as a service\n\nUse Tftpd32_gui.exe in order to monitor it\ninstead of tftp32.exe");
+					           "Tftpd64 正作为服务运行\n\n请使用 Tftpd64_gui.exe 进行监控\n而不是 tftpd64.exe");
 				else if ( (peerVer & 0xFFFF) > (CURRENT_PROTOCOL_VERSION & 0xFFFF) )
 					wsprintf (  szErr, 
-					          "Background service version is %d\nwhich is more recent than current console (%d)",
+					          "后台服务版本为 %d\n比当前控制台版本 (%d) 更新",
 					            peerVer & 0xFFFF,
 							    CURRENT_PROTOCOL_VERSION & 0xFFFF );
 				else 
 					wsprintf (  szErr, 
-					          "Background service version is %d\nwhich is older than current console (%d)",
+					          "后台服务版本为 %d\n比当前控制台版本 (%d) 更旧",
 					            peerVer & 0xFFFF,
 							    CURRENT_PROTOCOL_VERSION & 0xFFFF );
 				break;

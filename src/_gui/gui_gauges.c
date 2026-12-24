@@ -13,7 +13,7 @@
 #define TFTP_MIN_VERT_GAUGE  3
 #define TFTP_MIN_HORZ_GAUGE  1
 
-// descripteur du menu syst�me
+// descripteur du menu système
 enum { IDM_TFTP_ABORTTRF = 0x1100 };     // should be under 0xF000
 
 
@@ -41,12 +41,12 @@ static int nGaugeWindow;
 				               WM_SHOWWINDOW, 
 							   TRUE, 
 							   SW_OTHERUNZOOM );
-             // Add an "abort transfer" item
+             // Add an "中止传输" item
              hMenu = GetSystemMenu (hWnd, FALSE);
              if (hMenu != NULL)
              {
                 AppendMenu (hMenu, MF_SEPARATOR, 0, NULL);
-                AppendMenu (hMenu, MF_STRING, IDM_TFTP_ABORTTRF, "Abort Transfer");
+                AppendMenu (hMenu, MF_STRING, IDM_TFTP_ABORTTRF, "中止传输");
              }
             break;
 
@@ -82,7 +82,7 @@ return FALSE;
 }/* end TftpGaugeProc */
 
 ///////////////////////////////////
-// positionne la Gauge Window dans la fen�tre TFTP
+// positionne la Gauge Window dans la fenêtre TFTP
 ///////////////////////////////////
 static int NewGaugePos (HWND hWnd, int n)
 {
@@ -94,15 +94,15 @@ int  NbVert, NbHoriz;
    GetClientRect (hTftpWnd, & sTftpClientRect);
    GetWindowRect (hWnd,     & sGaugeRect);
    GetClientRect (hWnd,     & sGaugeClientRect);
-   // Ajustement des param�tres (barres de t�ches et non recouvrement)
+   // Ajustement des paramètres (barres de tâches et non recouvrement)
    sGaugeClientRect.bottom += 10;
    sGaugeClientRect.right  += 0;
    sTftpRect.top += sTftpRect.bottom - sTftpRect.top - sTftpClientRect.bottom;
    sTftpRect.left += 10;
 
-// Nombre de fen�tres en vertical et Horizontal.
+// Nombre de fenêtres en vertical et Horizontal.
 // Attention, on peut avoir sTftpClientRect = {0,0}.
-// Pour �viter la division par 0, on force NbVert=3, NbHoriz=1.
+// Pour éviter la division par 0, on force NbVert=3, NbHoriz=1.
    NbVert  =  max (TFTP_MIN_VERT_GAUGE, sTftpClientRect.bottom  / sGaugeClientRect.bottom);
    NbHoriz =  max (TFTP_MIN_HORZ_GAUGE, sTftpClientRect.right   / sGaugeClientRect.right);
 
@@ -127,7 +127,7 @@ HWND hNW;
 
     if (hNW == NULL)
     {
-            CMsgBox  (hParentWnd, "Error : Can't create temporary window", APPLICATION, MB_OK);
+            CMsgBox  (hParentWnd, "错误：无法创建临时窗口", APPLICATION, MB_OK);
             return NULL;
     }
 
@@ -151,7 +151,7 @@ int   len;
     // retrieve file name from GUI datagram
     len = wsprintf ( szTitle, "%s %s ",
                      pTftpGui->filename,
-                     pTftpGui->opcode == TFTP_RRQ ? "to" : "from" );
+                     pTftpGui->opcode == TFTP_RRQ ? "发往" : "来自" );
 	getnameinfo ( (LPSOCKADDR) & pTftpGui->stg_addr, sizeof (pTftpGui->stg_addr), 
 		           szTitle+len, sizeof szTitle - len, 
 				   NULL, 0,
@@ -159,10 +159,10 @@ int   len;
 
     SetWindowText (hNW, szTitle);
     if (pTftpGui->stat.qwTransferSize != 0)
-           wsprintf (szTitle, "File size : %I64d", pTftpGui->stat.qwTransferSize);
+           wsprintf (szTitle, "文件大小：%I64d", pTftpGui->stat.qwTransferSize);
     else
     {
-          wsprintf (szTitle, "File size : Unknown");
+          wsprintf (szTitle, "文件大小：未知");
           ShowWindow (GetDlgItem (hNW, IDC_TRF_PROGRESS), SW_HIDE);
          // suppress gauge from window
           SetWindowPos (hNW, 0, 0, 0,
@@ -195,9 +195,9 @@ char            szTitle [_MAX_PATH+sizeof " from 255.255.255.255 "];
                      0);
 
    // Update stat text
-   wsprintf (szTitle, "%I64d Bytes %s \t %I64d Bytes/sec",
+   wsprintf (szTitle, "%I64d 字节 %s \t %I64d 字节/秒",
              pTftpGui->stat.qwTotalBytes,
-             (pTftpGui->opcode == TFTP_RRQ) ? "sent" : "rcvd",
+             (pTftpGui->opcode == TFTP_RRQ) ? "已发送" : "已接收",
              pTftpGui->stat.qwTotalBytes / (dNow-pTftpGui->stat.StartTime) );
 
    SetWindowText (GetDlgItem (hGaugeWnd, IDC_FILE_STATS), szTitle);
